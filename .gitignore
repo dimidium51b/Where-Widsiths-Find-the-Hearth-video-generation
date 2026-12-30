@@ -1,0 +1,28 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.log
+*.pid
+
+# Local music and video
+/media/
+*.[Mm][Ii][Dd]
+*.[Mm][Ii][Dd][Ii]
+*.[Ww][Aa][Vv]
+*.m4a
+*.mp3
+*.flac
+*.[Mm][Pp]4
+*.[Mm][Oo][Vv]
+*.mkv
+*.webm
+*.avi
+
+# Render byproducts
+/audit_events*.json
+/chunks.txt
+/concat*.txt
+/polar_test*frame.jpg
