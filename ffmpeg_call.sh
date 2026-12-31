@@ -1,0 +1,1 @@
+ffmpeg -hide_banner -i media/videos/2160p30/output.mp4 -i media/videos/2160p30/Dimidiums_Orbit_1_v2.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 384k -ar 48000 -ac 2 -af "loudnorm=I=-14:LRA=11:TP=-2:measured_I=-21.93:measured_LRA=4.50:measured_TP=-8.11:measured_thresh=-31.93:offset=-0.74" -movflags +faststart media/videos/2160p30/final_2160p_aac384_loudnorm.mp4

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#7fc3ff"/>
+      <stop offset="60%" stop-color="#2a6fda"/>
+      <stop offset="100%" stop-color="#123a6b"/>
+    </radialGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="none"/>
+  <circle cx="200" cy="200" r="180" fill="url(#g)" />
+  <!-- simple landmasses -->
+  <path d="M120 170 C140 150, 200 150, 220 170 C240 190, 200 210, 160 200 C140 195, 120 180, 120 170 Z" fill="#66c27a" opacity="0.9" />
+  <path d="M260 240 C280 220, 320 230, 310 260 C300 290, 260 285, 240 265 C230 255, 250 250, 260 240 Z" fill="#66c27a" opacity="0.9" />
+  <!-- subtle cloud overlay -->
+  <g opacity="0.12" fill="#ffffff">
+    <ellipse cx="120" cy="90" rx="40" ry="15" />
+    <ellipse cx="280" cy="120" rx="50" ry="18" />
+    <ellipse cx="200" cy="240" rx="60" ry="20" />
+  </g>
+</svg>
