@@ -387,7 +387,7 @@ class PegasiBMonitorSong2(ThreeDScene):
 
         # Camera - adjusted for orbital approach view (show more planet surface)
         self.set_camera_orientation(phi=60*DEGREES, theta=30*DEGREES)
-        
+
         self.begin_ambient_camera_rotation(rate=0.002)  # Slightly faster for more dynamic feel
         #self.begin_ambient_camera_rotation(rate=0.008)  # Slightly faster for more dynamic feel
 

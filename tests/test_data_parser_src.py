@@ -1,17 +1,29 @@
-import os
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+import wave
+
+import mido
+import pytest
+
 from src.data_parser import MusicDNA
 
 
-def test_duration_positive():
-    dna = MusicDNA('Dimidiums_Orbit_1.mid', 'Dimidiums_Orbit_1_v2.wav')
-    assert dna.get_duration() >= 0
+@pytest.fixture
+def dna(tmp_path):
+    midi = mido.MidiFile()
+    track = midi.add_track()
+    track.append(mido.Message("note_on", note=60, velocity=64))
+    track.append(mido.Message("note_off", note=60, time=midi.ticks_per_beat))
+    midi.save(tmp_path / "test.mid")
+
+    with wave.open(str(tmp_path / "test.wav"), "wb") as audio:
+        audio.setparams((1, 2, 8000, 0, "NONE", ""))
+        audio.writeframes(bytes(16000))
+
+    return MusicDNA(str(tmp_path / "test.mid"), str(tmp_path / "test.wav"))
 
 
-def test_midi_events_shape():
-    dna = MusicDNA('Dimidiums_Orbit_1.mid', 'Dimidiums_Orbit_1_v2.wav')
-    ev = dna.get_midi_events()
-    assert isinstance(ev, list)
-    if ev:
-        assert all('time' in e and 'note' in e and 'velocity' in e for e in ev)
+def test_duration_uses_longer_audio(dna):
+    assert dna.get_duration() == pytest.approx(1.0)
+
+
+def test_midi_events_shape(dna):
+    assert dna.get_midi_events() == [{"time": 0.0, "note": 60, "velocity": 64}]

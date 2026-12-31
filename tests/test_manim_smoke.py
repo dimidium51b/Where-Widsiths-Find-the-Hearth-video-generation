@@ -9,10 +9,12 @@ pytest.importorskip('manim')
 
 from manim import tempconfig
 from src.renderer import PegasiBMonitor
+from src.renderer_song2 import PegasiBMonitorSong2
 
 
 @pytest.mark.smoke
-def test_manim_smoke_render(tmp_path):
+@pytest.mark.parametrize("renderer", [PegasiBMonitor, PegasiBMonitorSong2])
+def test_manim_smoke_render(tmp_path, renderer):
     """Smoke test: attempt a very short, low-res Manim render.
 
     This test will be skipped if the environment cannot provide a GL/display context
@@ -29,7 +31,7 @@ def test_manim_smoke_render(tmp_path):
     }
 
     with tempconfig(cfg):
-        scene = PegasiBMonitor(midi_events=events, start_t=0.0, duration=0.1)
+        scene = renderer(midi_events=events, start_t=0.0, duration=0.1)
         try:
             scene.render()
         except Exception as e:
@@ -39,3 +41,5 @@ def test_manim_smoke_render(tmp_path):
                 pytest.skip(f"Environment cannot run Manim render: {e}")
             # Re-raise unexpected exceptions to surface real failures
             raise
+
+        assert (tmp_path / "smoke_test.mp4").stat().st_size > 0
